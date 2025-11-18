@@ -46,24 +46,30 @@ systemctl status ssh
 sudo systemctl start ssh
 sudo systemctl enable ssh
 ```
-2. SSH Konfigurazio Fitxategia
+# 2. SSH Konfigurazio Fitxategia
 SSH konfigurazio nagusia /etc/ssh/sshd_config fitxategian dago.
 Editatzeko:
 
-
+```bash
 sudo nano /etc/ssh/sshd_config
-3. Konfigurazioaren Azalpena (Pausoz Pauso)
-3.1 SSH portua aldatzea
+```
+
+# 3. Konfigurazioaren Azalpena
+ 
+## 3.1 SSH portua aldatzea
+
 Portua segurtasun handiagoa lortzeko 22-tik 2222-ra aldatzen da:
-
-
+```bash
 Port 2222
-3.2 Saioa hasteko denbora
+```
+## 3.2 Saioa hasteko denbora
 Erabiltzaileak gehienez 5 minutu ditu saioa hasteko:
 
-
+```bash
 LoginGraceTime 5m
-3.3 Root erabiltzailea desgaitzea
+```
+
+## 3.3 Root erabiltzailea desgaitzea
 
 PermitRootLogin no
 Root kontuak ezin du SSH bidez konektatu.
