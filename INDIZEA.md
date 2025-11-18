@@ -73,6 +73,7 @@ sudo systemctl restart ssh
 sudo systemctl status ssh
 ```
 
+
 # FTP ZERNIBITZUAREN KONFIGURAZIOA
 ## Zerbitzuaren Instalazioa
 ```bash
@@ -94,6 +95,7 @@ listen_ipv6=NO
 write_enable=YES
 
 # Konexio anonimoak
+
 anonymous_enable=YES
 anon_root=/srv/ftp/public
 anon_upload_enable=YES
@@ -108,12 +110,13 @@ local_root=/srv/repos/equipamientos/ftp_frontend
 allow_writeable_chroot=YES
 
 # Erabiltzaile zerrenda
+
 userlist_enable=YES
 userlist_deny=YES
 userlist_file=/etc/vsftpd.user_list
 
 ## FTPS konfigurazioa (ziurtagiri autofirmatua)
-```bash
+
 ssl_enable=YES
 allow_anon_ssl=NO
 rsa_cert_file=/etc/ssl/certs/vsftpd.crt
@@ -136,6 +139,7 @@ sudo openssl req -x509 -nodes -days 365 \
 -keyout /etc/ssl/private/vsftpd.key \
 -out /etc/ssl/certs/vsftpd.crt
 ```
+
 
 # Apache Web Zerbitzaria
 
