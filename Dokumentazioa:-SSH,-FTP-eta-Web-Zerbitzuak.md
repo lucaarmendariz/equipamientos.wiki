@@ -1,5 +1,3 @@
-# Dokumentazioa: SSH, FTP eta Web Zerbitzuak
-
 ## AURKIBIDEA
 - [SSH Zerbitzuaren Instalazioa](#zerbitzuaren-instalazioa)
 - [SSH Konfigurazio Fitxategia](#konfigurazio-fitxategia)
@@ -166,7 +164,7 @@ nano /etc/apache2/sites-available/frontend.conf
 ```bash
 <VirtualHost *:80>
     ServerName talde2.edu
-    ServerAlias www.taldeX.edu
+    ServerAlias www.talde2.edu
     Redirect permanent / https://www.talde2.edu/
 </VirtualHost>
 
@@ -227,36 +225,35 @@ sudo ufw allow 80
 sudo ufw allow 443
 ```
 
-Erabiltzaileak eta Sarbideak
+# Erabiltzaileak eta Sarbideak
 Erabiltzailea	Helburua	Sarbideak
 frontuser	Frontend fitxategiak FTP bidez igotzea	/srv/repos/equipamientos/ftp_frontend
 backuser	Backend igotzea SSH/GIT bidez	/srv/repos/equipamientos/backend
 adminuser	Kudeaketa orokorra	Frontend + backend, SSH, GIT
 
-frontuser konfigurazioa (FTP)
-bash
-Copiar código
+## frontuser konfigurazioa (FTP)
+```bash
+
 sudo adduser frontuser
 sudo usermod -d /srv/repos/equipamientos/ftp_frontend frontuser
 sudo mkdir -p /srv/repos/equipamientos/ftp_frontend
 sudo chown frontuser:www-data /srv/repos/equipamientos/ftp_frontend
 sudo chmod -R 775 /srv/repos/equipamientos/ftp_frontend
-bash
-Copiar código
-sudo crontab -e -u adminuser
-* * * * * rsync -av --delete /srv/repos/equipamientos/ftp_frontend/ /srv/repos/equipamientos/frontend/
-backuser konfigurazioa (SSH + GIT)
-bash
-Copiar código
+```
+
+## backuser konfigurazioa (SSH + GIT)
+```bash
+
 sudo -u backuser ssh-keygen -t rsa -b 4096 -C "backuser@gmail.com"
 git remote add origin git@github.com:lucaarmendariz/equipamientos.git
 git pull origin main
 git push origin main
-adminuser konfigurazioa
+```
+## adminuser eta backuser ssh gako konfigurazioa
+
+pauso berbera jarraitu behar dira erabiltzaile bakoiotzeko 
 GitHub → Settings → SSH and GPG Keys → New SSH key
 
-vbnet
-Copiar código
-Title: backend-server
+Title: adminuser
 Key type: Authentication Key
 Key: hemen itsatsi sortu duzun gakoa
