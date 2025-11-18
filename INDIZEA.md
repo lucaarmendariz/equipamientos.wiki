@@ -1,10 +1,10 @@
 # Dokumentazioa: SSH, FTP eta Web Zerbitzuak
 
 ## Índice
-- [SSH Zerbitzuaren Instalazioa](#ssh-zerbitzuaren-instalazioa)
-- [SSH Konfigurazio Fitxategia](#ssh-konfigurazio-fitxategia)
-- [SSH Konfigurazioaren Azalpena](#ssh-konfigurazioaren-azalpena)
-- [SSH Gakoak Sortzea (Bezeroan)](#ssh-gakoak-sortzea-bezeroan)
+- [SSH Zerbitzuaren Instalazioa](#zerbitzuaren-instalazioa)
+- [SSH Konfigurazio Fitxategia](#konfigurazio-fitxategia)
+- [SSH Konfigurazioaren Azalpena](#konfigurazioaren-azalpena)
+- [SSH Gakoak Sortzea (Bezeroan)](#gakoak-sortzea-bezeroan)
 - [Gako Publikoa Zerbitzarira Kopiatzea](#gako-publikoa-zerbitzarira-kopiatzea)
 - [SSH Zerbitzua Berrabiaraztea](#ssh-zerbitzua-berrabiaraztea)
 - [vsftpd Zerbitzuaren Instalazioa](#vsftpd-zerbitzuaren-instalazioa)
