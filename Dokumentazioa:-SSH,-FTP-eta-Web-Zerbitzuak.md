@@ -4,14 +4,14 @@
 - [SSH Konfigurazioaren Azalpena](#konfigurazioaren-azalpena)
 - [SSH Gakoak Sortzea (Bezeroan)](#gakoak-sortzea-bezeroan)
 - [Gako Publikoa Zerbitzarira Kopiatzea](#gako-publikoa-zerbitzarira-kopiatzea)
-- [SSH Zerbitzua Berrabiaraztea](#ssh-zerbitzua-berrabiaraztea)
-- [vsftpd Zerbitzuaren Instalazioa](#vsftpd-zerbitzuaren-instalazioa)
-- [vsftpd Konfigurazio Fitxategia](#vsftpd-konfigurazio-fitxategia)
-- [vsftpd Konfigurazioa Pauso-pauso](#vsftpd-konfigurazioa-pauso-pauso)
-- [vsftpd Zerbitzua Berrabiaraztea](#vsftpd-zerbitzua-berrabiaraztea)
-- [Apache Web Zerbitzaria](#apache-web-zerbitzaria)
+- [SSH Zerbitzua Berrabiaraztea](#zerbitzua-berrabiaraztea)
+- [vsftpd Zerbitzuaren Instalazioa](#zerbitzuaren-instalazioa)
+- [vsftpd Konfigurazio Fitxategia](#konfigurazio-fitxategia)
+- [vsftpd Konfigurazioa Pauso-pauso](#konfigurazioa-pauso-pauso)
+- [vsftpd Zerbitzua Berrabiaraztea](#zerbitzua-berrabiaraztea)
+- [Apache Web Zerbitzaria](#web-zerbitzaria)
 - [Erabiltzaileak eta Sarbideak](#erabiltzaileak-eta-sarbideak)
-- [Footer](#footer)
+
 
 ---
 # SSH ZERNIBITZUAREN KONFIGURAZIOA
