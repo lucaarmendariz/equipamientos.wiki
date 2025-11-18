@@ -1,3 +1,8 @@
+# Zerbitzuen Arkitektura (PlantUML)
+
+Hurrengo diagrama erakusten du zerbitzari nagusia, zerbitzuak eta erabiltzaileak, kolore eta rol desberdinekin.
+
+```plantuml
 @startuml
 skinparam backgroundColor #F0F0F0
 skinparam node {
