@@ -5,7 +5,7 @@
 - [Gakoak Sortzea (Bezeroan)](#gakoak-sortzea-bezeroan)
 - [Gako Publikoa Zerbitzarira Kopiatzea](#gako-publikoa-zerbitzarira-kopiatzea)
 - [Zerbitzua Berrabiaraztea](#zerbitzua-berrabiaraztea)
-- [ftp Zerbitzuaren Instalazioa](#zerbitzuaren-instalazioa)
+- [ftp Zerbitzuaren Instalazioa](#ftp-zerbitzuaren-instalazioa)
 - [Konfigurazio Fitxategia](#konfigurazio-fitxategia)
 - [Konfigurazioa Pauso-pauso](#konfigurazioa-pauso-pauso)
 - [Zerbitzua Berrabiaraztea](#zerbitzua-berrabiaraztea)
