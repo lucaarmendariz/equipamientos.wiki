@@ -1,66 +1,66 @@
-# 🖥️ Zerbitzuen Arkitektura Visual
+# 🖥️ Zerbitzuen Arkitektura Bisuala
 
 ```text
                                🌐 Internet
                                     │
                                     ▼
-           ┌─────────────────────────────────────────┐
-           │                🔑 SSH 2222             │
-           │-----------------------------------------│
-           │ Usuarios: backuser, adminuser           │
-           │ Autenticación: clave pública            │
-           │ Root login: ❌                           │
-           │ Max conexiones: 2                        │
-           │ Desconexión automática: 5 min           │
-           └───────────────┬─────────────────────────┘
+           ┌─────────────────────────────────────────────┐
+           │                   🔑 SSH 2222               │
+           │---------------------------------------------│
+           │ Erabiltzaileak: backuser, adminuser          │
+           │ Autentifikazioa: klabe publikoa              │
+           │ Root login: ❌                               │
+           │ Max konexioak: 2                             │
+           │ Deskonektazio automatikoa: 5 min             │
+           └───────────────┬─────────────────────────────┘
                            │
-          ┌────────────────▼───────────────┐
-          │ backuser                        │
-          │ Acceso: SSH + GIT               │
-          │ Ruta: /srv/repos/equipamientos/backend │
-          └────────────────────────────────┘
+          ┌────────────────▼─────────────────────────┐
+          │ backuser                                     │
+          │ Sarbidea: SSH + GIT                          │
+          │ Karpeta: /srv/repos/equipamientos/backend   │
+          └────────────────────────────────────────────┘
                            │
-          ┌────────────────▼───────────────┐
-          │ adminuser                       │
-          │ Acceso: SSH + GIT + Admin       │
-          │ Ruta: Frontend + Backend        │
-          └────────────────────────────────┘
+          ┌────────────────▼─────────────────────────┐
+          │ adminuser                                    │
+          │ Sarbidea: SSH + GIT + Administrazioa         │
+          │ Karpetak: Frontend + Backend                 │
+          └────────────────────────────────────────────┘
 
-────────────────────────────────────────────────────────────
+─────────────────────────────────────────────────────────────
 
-           ┌─────────────────────────────────────────┐
-           │                🟢 FTP 21/990           │
-           │-----------------------------------------│
-           │ Usuarios: frontuser, anónimo            │
-           │ Seguridad: FTPS, chroot, permisos       │
-           │ Rutas:                                   │
+           ┌─────────────────────────────────────────────┐
+           │                   🟢 FTP 21/990             │
+           │---------------------------------------------│
+           │ Erabiltzaileak: frontuser, anonimoa         │
+           │ Segurtasuna: FTPS, chroot, baimen kontrolatua│
+           │ Karpeta nagusiak:                            │
            │ - frontuser: /srv/repos/equipamientos/ftp_frontend │
-           │ - anónimo: /srv/ftp/public               │
-           └───────────────┬─────────────────────────┘
+           │ - anonimoa: /srv/ftp/public                  │
+           └───────────────┬─────────────────────────────┘
                            │
-          ┌────────────────▼───────────────┐
-          │ frontuser                        │
-          │ Solo FTP                         │
-          │ Subir frontend                   │
-          └────────────────────────────────┘
+          ┌────────────────▼─────────────────────────┐
+          │ frontuser                                    │
+          │ Bakarrik FTP                                  │
+          │ Frontend igo ahal izatea                     │
+          └────────────────────────────────────────────┘
                            │
-          ┌────────────────▼───────────────┐
-          │ anónimo                          │
-          │ Solo lectura / escritura limitada│
-          └────────────────────────────────┘
+          ┌────────────────▼─────────────────────────┐
+          │ anonimoa                                     │
+          │ Irakurri/Idatzi mugatua                     │
+          └────────────────────────────────────────────┘
 
-────────────────────────────────────────────────────────────
+─────────────────────────────────────────────────────────────
 
-           ┌─────────────────────────────────────────┐
-           │             🌐 Apache 80/443           │
-           │-----------------------------------------│
-           │ Frontend:                               │
-           │ - Ruta: /srv/repos/equipamientos/ftp_frontend │
-           │ - HTTPS con certificado autofirmado      │
-           │ - Redirige HTTP → HTTPS                  │
-           │ - Logs: taldeX-access.log / taldeX-error.log │
-           │ Backend:                                │
-           │ - Ruta: /srv/repos/equipamientos/backend│
-           │ - IP permitidas: 192.168.201.0/22       │
-           │ - Logs: zerbitzariX-access.log / zerbitzariX-error.log │
-           └─────────────────────────────────────────┘
+           ┌─────────────────────────────────────────────┐
+           │                  🌐 Apache 80/443           │
+           │---------------------------------------------│
+           │ Frontend:                                   │
+           │ - Karpeta: /srv/repos/equipamientos/ftp_frontend │
+           │ - HTTPS: ziurtagiri autofirmatua           │
+           │ - HTTP → HTTPS birbideratzea               │
+           │ - Log-ak: taldeX-access.log / taldeX-error.log │
+           │ Backend:                                   │
+           │ - Karpeta: /srv/repos/equipamientos/backend│
+           │ - Baimendutako IP-ak: 192.168.201.0/22     │
+           │ - Log-ak: zerbitzariX-access.log / zerbitzariX-error.log │
+           └─────────────────────────────────────────────┘
