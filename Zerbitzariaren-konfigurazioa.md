@@ -335,7 +335,7 @@ Frontend garatzaileek ez dute baimenik sisteman, euren lan-eremua Apache-tik iso
 
 ## Apache Backend (Sarbide Murriztua)
 
-### Require ip X.X.X.X
+### Require ip 192.168.201.0/22
 Backend-ek normalean APIak edo datu sentikorrak kudeatzen ditu. Sarbidea makina zehatzetara mugatzea arriskuak murrizten ditu.
 
 ---
