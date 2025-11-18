@@ -23,8 +23,8 @@
 
 
 ---
-# SSH ZERNIBITZUAREN KONFIGURAZIOA
-## Zerbitzuaren Instalazioa
+# SSH ZERBITZUAREN KONFIGURAZIOA
+## SSH Zerbitzuaren Instalazioa
 
 ```bash
 sudo apt update
@@ -32,7 +32,7 @@ sudo apt install openssh-server -y
 systemctl status ssh
 ```
 
-## Konfigurazio Fitxategia
+## Konfigurazio Fitxategia (SSH)
 ```bash
 sudo nano /etc/ssh/sshd_config
 ```
@@ -74,7 +74,7 @@ ssh-keygen -t ed25519 -C "erabiltzailea@IP_ordenagailua"
 ssh-copy-id -p 2222 backuser@192.168.201.52
 cat ~/.ssh/id_ed25519.pub | ssh -p 2222 backuser@IP "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
 ```
-## Zerbitzua Berrabiaraztea
+## SSH Zerbitzua Berrabiaraztea
 ```bash
 sudo systemctl restart ssh
 sudo systemctl status ssh
@@ -82,18 +82,19 @@ sudo systemctl status ssh
 
 
 # FTP ZERBITZUAREN KONFIGURAZIOA
-## Zerbitzuaren Instalazioa
+
+## FTP Zerbitzuaren Instalazioa
 ```bash
 
 sudo apt update
 sudo apt install vsftpd -y
 systemctl status vsftpd
 ```
-## Konfigurazio Fitxategia
+## FTP Konfigurazio Fitxategia
 ```bash
 sudo nano /etc/vsftpd.conf
 ```
-## Konfigurazioa
+## FTP Konfigurazioa
 ```bash
 # Oinarrizko ezarpenak
 
@@ -135,11 +136,11 @@ force_anon_data_ssl=NO
 force_anon_logins_ssl=NO
 ```
 
-## Zerbitzua Berrabiaraztea
+## FTP Zerbitzua Berrabiaraztea
 ```bash
 sudo systemctl restart vsftpd
 ```
-## Ziurtagiri Autosinatua 
+## Ziurtagiri Autosinatua (FTP)
 ```bash
 sudo openssl req -x509 -nodes -days 365 \
 -newkey rsa:2048 \
@@ -148,9 +149,9 @@ sudo openssl req -x509 -nodes -days 365 \
 ```
 
 
-# Apache ZERBITZUAREN KONFIGURAZIOA
+# APACHE ZERBITZUAREN KONFIGURAZIOA
 
-## Instalazioa
+## Apache Zerbitzua Instalazioa
 
 ```bash
 sudo apt update
@@ -158,7 +159,7 @@ sudo apt install apache2
 sudo a2enmod ssl rewrite headers
 sudo systemctl restart apache2
 ```
-## ziurtagiri autofirmatua
+## Apache Ziurtagiria Autofirmatua
 ```bash
 sudo openssl req -x509 -nodes -days 365 \
 -newkey rsa:2048 \
@@ -220,7 +221,7 @@ nano /etc/apache2/sites-available/frontend.conf
     CustomLog ${APACHE_LOG_DIR}/zerbitzari2-access.log combined
 </VirtualHost>
 ```
-## VirtualHost-ak aktibatu
+## VirtualHost-ak Aktibatu
 ``` bash
 
 sudo a2ensite frontend.conf
@@ -236,7 +237,6 @@ sudo ufw allow 443
 
 # Erabiltzaileak eta Sarbideak
 
-***
 
 **frontuser**    Frontend fitxategiak FTP bidez igotzea    /srv/repos/equipamientos/ftp_frontend <br>
 **backuser**	 Backend igotzea SSH/GIT bidez    /srv/repos/equipamientos/backend <br>
@@ -260,7 +260,7 @@ git remote add origin git@github.com:lucaarmendariz/equipamientos.git
 git pull origin main
 git push origin main
 ```
-## adminuser eta backuser ssh gako konfigurazioa
+## adminuser eta backuser SSH gakoak
 
 pauso berbera jarraitu behar dira erabiltzaile bakoiotzeko <br>
 GitHub → Settings → SSH and GPG Keys → New SSH key <br>
