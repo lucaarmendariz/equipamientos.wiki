@@ -74,7 +74,7 @@ sudo systemctl status ssh
 ```
 
 
-# FTP ZERNIBITZUAREN KONFIGURAZIOA
+# FTP ZERBITZUAREN KONFIGURAZIOA
 ## Zerbitzuaren Instalazioa
 ```bash
 
@@ -141,25 +141,29 @@ sudo openssl req -x509 -nodes -days 365 \
 ```
 
 
-# Apache Web Zerbitzaria
+# Apache ZERBITZUAREN KONFIGURAZIOA
 
-Instalazioa
-bash
-Copiar código
+## Instalazioa
+
+```bash
 sudo apt update
 sudo apt install apache2
 sudo a2enmod ssl rewrite headers
 sudo systemctl restart apache2
-HTTPS ziurtagiri autofirmatua
-bash
-Copiar código
+```
+## ziurtagiri autofirmatua
+```bash
 sudo openssl req -x509 -nodes -days 365 \
 -newkey rsa:2048 \
 -keyout /etc/ssl/private/apache-selfsigned.key \
 -out /etc/ssl/certs/apache-selfsigned.crt
-Frontend VirtualHost
-apache
-Copiar código
+``````
+## Frontend VirtualHost
+
+```bash
+nano /etc/apache2/sites-available/frontend.conf
+```
+```bash
 <VirtualHost *:80>
     ServerName talde2.edu
     ServerAlias www.taldeX.edu
@@ -168,7 +172,7 @@ Copiar código
 
 <VirtualHost *:443>
     ServerName www.talde2.edu
-    DocumentRoot /srv/repos/equipamientos/frontend
+    DocumentRoot /srv/repos/equipamientos/ftp_frontend
     SSLEngine on
     SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt
     SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
@@ -180,9 +184,14 @@ Copiar código
     ErrorLog ${APACHE_LOG_DIR}/talde2-error.log
     CustomLog ${APACHE_LOG_DIR}/talde2-access.log combined
 </VirtualHost>
-Backend VirtualHost
-apache
-Copiar código
+```
+## Backend VirtualHost
+```bash
+
+nano /etc/apache2/sites-available/frontend.conf
+```
+
+```bash
 <VirtualHost *:80>
     ServerName zerbitzari2.edu
     ServerAlias www.zerbitzari2.edu
@@ -203,18 +212,21 @@ Copiar código
     ErrorLog ${APACHE_LOG_DIR}/zerbitzari2-error.log
     CustomLog ${APACHE_LOG_DIR}/zerbitzari2-access.log combined
 </VirtualHost>
-VirtualHost-ak aktibatu
-bash
-Copiar código
+```
+## VirtualHost-ak aktibatu
+``` bash
+
 sudo a2ensite frontend.conf
 sudo a2ensite backend.conf
 sudo systemctl reload apache2
-Firewall
-bash
-Copiar código
+```
+## Firewall Aktibatu
+```bash
+sudo ufw enable
 sudo ufw allow 80
 sudo ufw allow 443
-sudo ufw enable
+```
+
 Erabiltzaileak eta Sarbideak
 Erabiltzailea	Helburua	Sarbideak
 frontuser	Frontend fitxategiak FTP bidez igotzea	/srv/repos/equipamientos/ftp_frontend
