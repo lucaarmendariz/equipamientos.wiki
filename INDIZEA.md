@@ -16,8 +16,8 @@
 - [Footer](#footer)
 
 ---
-
-## SSH Zerbitzuaren Instalazioa
+# SSH ZERNIBITZUAREN KONFIGURAZIOA
+## Zerbitzuaren Instalazioa
 
 ```bash
 sudo apt update
@@ -25,11 +25,11 @@ sudo apt install openssh-server -y
 systemctl status ssh
 ```
 
-SSH Konfigurazio Fitxategia
+## Konfigurazio Fitxategia
 ```bash
 sudo nano /etc/ssh/sshd_config
 ```
-SSH Konfigurazioaren Azalpena
+## Konfigurazioaren Azalpena
 ```bash
 Port 2222
 LoginGraceTime 5m
@@ -43,6 +43,19 @@ PubkeyAuthentication yes
 ClientAliveInterval 300
 ClientAliveCountMax 0
 ```
+**Port 2222:** Lehenetsitako portua (22) aldatzen dugu, eraso automatikoak murrizteko.
+
+PermitRootLogin no: Root erabiltzailearen saio-hasiera zuzena debekatzen du, segurtasuna indartuz.
+
+PasswordAuthentication no: Autentifikazioa gako publiko bidez bakarrik onartzen da, pasahitz bidezko indar-erasoak saihesteko.
+
+MaxAuthTries 2 eta MaxSessions 2: Saiakera kopurua eta aldi bereko konexioak mugatzen ditu, erabilera desegokia ekiditeko.
+
+AllowUsers / DenyUsers: Erabiltzaile bakoitzerako sarbide-kontrola; frontuser blokeatuta, backuser eta adminuser baimenduta.
+
+ClientAliveInterval 300 / ClientAliveCountMax 0: Inaktibitatearen ondoren 5 minutura deskonektatze automatikoa.
+
+PubkeyAuthentication yes: Pasahitzik gabe autentifikazio segurua ahalbidetzen du.
 SSH Gakoak Sortzea (Bezeroan)
 bash
 Copiar código
