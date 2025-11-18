@@ -45,33 +45,33 @@ ClientAliveCountMax 0
 ```
 **Port 2222:** Lehenetsitako portua (22) aldatzen dugu, eraso automatikoak murrizteko.
 
-PermitRootLogin no: Root erabiltzailearen saio-hasiera zuzena debekatzen du, segurtasuna indartuz.
+**PermitRootLogin no:** Root erabiltzailearen saio-hasiera zuzena debekatzen du, segurtasuna indartuz.
 
-PasswordAuthentication no: Autentifikazioa gako publiko bidez bakarrik onartzen da, pasahitz bidezko indar-erasoak saihesteko.
+**PasswordAuthentication no:** Autentifikazioa gako publiko bidez bakarrik onartzen da, pasahitz bidezko indar-erasoak saihesteko.
 
-MaxAuthTries 2 eta MaxSessions 2: Saiakera kopurua eta aldi bereko konexioak mugatzen ditu, erabilera desegokia ekiditeko.
+**MaxAuthTries 2 eta MaxSessions 2:** Saiakera kopurua eta aldi bereko konexioak mugatzen ditu, erabilera desegokia ekiditeko.
 
-AllowUsers / DenyUsers: Erabiltzaile bakoitzerako sarbide-kontrola; frontuser blokeatuta, backuser eta adminuser baimenduta.
+**AllowUsers / DenyUsers:** Erabiltzaile bakoitzerako sarbide-kontrola; frontuser blokeatuta, backuser eta adminuser baimenduta.
 
-ClientAliveInterval 300 / ClientAliveCountMax 0: Inaktibitatearen ondoren 5 minutura deskonektatze automatikoa.
+**ClientAliveInterval 300 / ClientAliveCountMax 0:** Inaktibitatearen ondoren 5 minutura deskonektatze automatikoa.
 
-PubkeyAuthentication yes: Pasahitzik gabe autentifikazio segurua ahalbidetzen du.
-SSH Gakoak Sortzea (Bezeroan)
-bash
-Copiar código
-ssh-keygen -t ed25519 -C "erabiltzailea@ordenagailua"
-Gako Publikoa Zerbitzarira Kopiatzea
-bash
-Copiar código
+**PubkeyAuthentication yes:** Pasahitzik gabe autentifikazio segurua ahalbidetzen du.
+
+## Gakoak Sortzea (Bezeroan)
+```bash
+ssh-keygen -t ed25519 -C "erabiltzailea@IP_ordenagailua"
+```
+## Gako Publikoa Zerbitzarira Kopiatzea
+```bash
+
 ssh-copy-id -p 2222 backuser@192.168.201.52
-bash
-Copiar código
 cat ~/.ssh/id_ed25519.pub | ssh -p 2222 backuser@IP "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
-SSH Zerbitzua Berrabiaraztea
-bash
-Copiar código
+```
+## Zerbitzua Berrabiaraztea
+```bash
 sudo systemctl restart ssh
 sudo systemctl status ssh
+```
 vsftpd Zerbitzuaren Instalazioa
 bash
 Copiar código
