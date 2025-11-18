@@ -23,15 +23,14 @@
 sudo apt update
 sudo apt install openssh-server -y
 systemctl status ssh
-sudo systemctl start ssh
-sudo systemctl enable ssh
+```
+
 SSH Konfigurazio Fitxategia
-bash
-Copiar código
+```bash
 sudo nano /etc/ssh/sshd_config
+```
 SSH Konfigurazioaren Azalpena
-text
-Copiar código
+```bash
 Port 2222
 LoginGraceTime 5m
 PermitRootLogin no
@@ -43,6 +42,7 @@ PasswordAuthentication no
 PubkeyAuthentication yes
 ClientAliveInterval 300
 ClientAliveCountMax 0
+```
 SSH Gakoak Sortzea (Bezeroan)
 bash
 Copiar código
