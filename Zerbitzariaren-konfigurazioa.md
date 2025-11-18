@@ -20,7 +20,7 @@
 - [frontuser konfigurazioa (FTP)](#frontuser-konfigurazioa-ftp)
 - [backuser konfigurazioa (SSH + GIT)](#backuser-konfigurazioa-ssh--git)
 - [adminuser eta backuser SSH gakoak](#adminuser-eta-backuser-ssh-gakoak)
-- [zergatia](## Zerbitzuen-Konfigurazioaren-Zergatia)
+- [zergatia](#Zerbitzuen-Konfigurazioaren-Zergatia)
 
 
 ---
@@ -270,9 +270,9 @@ GitHub → Settings → SSH and GPG Keys → New SSH key <br>
 **Key type:** Authentication Key <br>
 **Key:** hemen itsatsi sortu duzun gakoa <br>
 
-# Zerbitzuen Konfigurazioaren Zergatia (Benetako Egoera)
+# Zerbitzuen Konfigurazioaren Zergatia
 
-Hemen azalduko dugu zergatik aukeratu diren konfigurazio bakoitzak, benetako enpresa-ingurune batean.
+Hemen azalduko dugu zergatik aukeratu diren konfigurazio bakoitzak.
 
 ---
 
