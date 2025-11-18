@@ -20,6 +20,7 @@
 - [frontuser konfigurazioa (FTP)](#frontuser-konfigurazioa-ftp)
 - [backuser konfigurazioa (SSH + GIT)](#backuser-konfigurazioa-ssh--git)
 - [adminuser eta backuser SSH gakoak](#adminuser-eta-backuser-ssh-gakoak)
+- [zergatia](## Zerbitzuen-Konfigurazioaren-Zergatia)
 
 
 ---
@@ -268,3 +269,87 @@ GitHub → Settings → SSH and GPG Keys → New SSH key <br>
 **Title:** adminuser <br>
 **Key type:** Authentication Key <br>
 **Key:** hemen itsatsi sortu duzun gakoa <br>
+
+# Zerbitzuen Konfigurazioaren Zergatia (Benetako Egoera)
+
+Hemen azalduko dugu zergatik aukeratu diren konfigurazio bakoitzak, benetako enpresa-ingurune batean.
+
+---
+
+## SSH Zerbitzua
+
+### Port 2222
+Lehenetsitako 22 portua uzten bada, Internetera konektatuta dauden milaka makina automatizatuk pasahitzak probatzen dituzte. Portua aldatzeak eraso automatiko horien %90 kentzen du, eta log-ak garbi mantentzen dira.
+
+### PermitRootLogin no
+Root erabiltzailearen sarrera zuzena baimentzea arrisku handia da: eraso arrakastatsu bakar batek sistema osoaren kontrola emango luke. Industriako praktikan erabiltzaile arrunt bat + sudo erabiltzea da ohikoa.
+
+### PasswordAuthentication no
+Pasahitzak beti dira ahulguneak. Gako publiko/pribatua erabiltzea ia ezinezkoa da haustea eta segurtasun-maila altua ematen du.
+
+### MaxAuthTries 2
+Honek brute-force saiakerak mugatzen ditu, normalean 3-5 arteko balioak ohikoak dira.
+
+### MaxSessions 2
+Makinak baliabide mugatuak ditu; konexio gehiegi baimentzeak DoS txiki bat eragin dezake.
+
+### AllowUsers / DenyUsers
+Erabiltzaile bakoitzak sarbide minimoa du: frontuser blokeatua, backuser eta adminuser baimenduta. Honek erasotzaileak aurreikusi gabeko kontuekin sartzea eragozten du.
+
+### ClientAliveInterval 300 / ClientAliveCountMax 0
+Konexioak automatikoki itxiko dira 5 minututan erabiltzaileak ez badu aktibitateik, sareko arriskuak murrizteko.
+
+---
+
+## FTP Zerbitzua
+
+### FTPS + Ziurtagiri Autofirmatua
+FTP arruntak testu lauan bidaltzen ditu kredentzialak, arriskutsua. FTPS konexio enkriptatua erabiltzea segurtasuna bermatzen du.
+
+### anonymous_enable=YES
+Publikoki partekatzeko edo dokumentazio txikia igo/jaisteko erabiltzen da. Karpeta mugatua eta baimen kontrolatuak mantentzen dira.
+
+### chroot_local_user=YES
+Erabiltzaileak ezin du bere direktoriotik kanpo nabigatu, filesystem osoa babesteko.
+
+### userlist_enable + deny/allow
+Sarbidea erabiltzaile zehatzetara mugatzen da, politika segurua bermatzeko.
+
+---
+
+## Apache Frontend (HTTPS)
+
+### HTTPS derrigorrezkoa
+Erabiltzaileen datuak babesteko eta MITM erasoak saihesteko. Nabigatzaile modernoek HTTPS soilik onartzen dute formatu seguruan.
+
+### HTTP → HTTPS birbideraketa
+Erabiltzaileak beti sartuko dira segurtasun maila altuenarekin, nahiz eta URL-an "http" idatzi.
+
+### Log fitxategi pertsonalizatuak
+Enpresetan log-ak banatuta eduki behar dira: akatsen jarraipena, sarbide estatistikak, segurtasun arazoen detekzioa.
+
+### DokumentRoot apartekoa
+Frontend garatzaileek ez dute baimenik sisteman, euren lan-eremua Apache-tik isolatuta dago.
+
+---
+
+## Apache Backend (Sarbide Murriztua)
+
+### Require ip X.X.X.X
+Backend-ek normalean APIak edo datu sentikorrak kudeatzen ditu. Sarbidea makina zehatzetara mugatzea arriskuak murrizten ditu.
+
+---
+
+## Erabiltzaileak
+
+### frontuser
+FTP bidez fitxategiak igotzeko erabiltzailea. Ez du SSH baimenik. **Least privilege** printzipioa aplikatzen da.
+
+### backuser
+SSH + GIT bidez backend kudeatzeko erabiltzailea. Ez du FTP bidez igotzeko baimenik.
+
+### adminuser
+Sistema osoaren kudeaketa egiten du: sudo, SSH, GIT, konfigurazio fitxategietara sarbidea. Bakarrik hau da sistemako administratzailea.
+
+---
+
