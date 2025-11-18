@@ -4,7 +4,7 @@
 
 1. [[SSH Zerbitzuaren Instalazioa](https://chatgpt.com/c/691cabdd-c294-832e-bda8-abcd10879e45#ssh-zerbitzuaren-instalazioa)](#ssh-zerbitzuaren-instalazioa)
 2. [[SSH Konfigurazio Fitxategia](https://chatgpt.com/c/691cabdd-c294-832e-bda8-abcd10879e45#ssh-konfigurazio-fitxategia)](#ssh-konfigurazio-fitxategia)
-3. [[SSH Konfigurazioaren Azalpena](https://chatgpt.com/c/691cabdd-c294-832e-bda8-abcd10879e45#ssh-konfigurazioaren-azalpena)](#ssh-konfigurazioaren-azalpena)
+3. [SSH Konfigurazioaren Azalpena](#ssh-konfigurazioaren-azalpena)
 4. [[SSH Gakoak Sortzea](https://chatgpt.com/c/691cabdd-c294-832e-bda8-abcd10879e45#ssh-gakoak-sortzea)](#ssh-gakoak-sortzea)
 5. [[Gako Publikoa Zerbitzarira Kopiatzea](https://chatgpt.com/c/691cabdd-c294-832e-bda8-abcd10879e45#gako-publikoa-zerbitzarira-kopiatzea)](#gako-publikoa-zerbitzarira-kopiatzea)
 6. [[SSH Zerbitzua Berrabiaraztea](https://chatgpt.com/c/691cabdd-c294-832e-bda8-abcd10879e45#ssh-zerbitzua-berrabiaraztea)](#ssh-zerbitzua-berrabiaraztea)
