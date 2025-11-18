@@ -226,10 +226,12 @@ sudo ufw allow 443
 ```
 
 # Erabiltzaileak eta Sarbideak
-Erabiltzailea	Helburua	Sarbideak
-frontuser	Frontend fitxategiak FTP bidez igotzea	/srv/repos/equipamientos/ftp_frontend
-backuser	Backend igotzea SSH/GIT bidez	/srv/repos/equipamientos/backend
-adminuser	Kudeaketa orokorra	Frontend + backend, SSH, GIT
+
+***
+
+frontuser	Frontend fitxategiak FTP bidez igotzea	/srv/repos/equipamientos/ftp_frontend <br>
+backuser	Backend igotzea SSH/GIT bidez	/srv/repos/equipamientos/backend <br>
+adminuser	Kudeaketa orokorra	Frontend + backend, SSH, GIT <br>
 
 ## frontuser konfigurazioa (FTP)
 ```bash
@@ -251,9 +253,9 @@ git push origin main
 ```
 ## adminuser eta backuser ssh gako konfigurazioa
 
-pauso berbera jarraitu behar dira erabiltzaile bakoiotzeko 
-GitHub → Settings → SSH and GPG Keys → New SSH key
-
-Title: adminuser
-Key type: Authentication Key
-Key: hemen itsatsi sortu duzun gakoa
+pauso berbera jarraitu behar dira erabiltzaile bakoiotzeko <br>
+GitHub → Settings → SSH and GPG Keys → New SSH key <br>
+ 
+Title: adminuser <br>
+Key type: Authentication Key <br>
+Key: hemen itsatsi sortu duzun gakoa <br>
