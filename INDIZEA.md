@@ -1,6 +1,6 @@
 # Dokumentazioa: SSH, FTP eta Web Zerbitzuak
 
-## Índice
+## AURKIBIDEA
 - [SSH Zerbitzuaren Instalazioa](#zerbitzuaren-instalazioa)
 - [SSH Konfigurazio Fitxategia](#konfigurazio-fitxategia)
 - [SSH Konfigurazioaren Azalpena](#konfigurazioaren-azalpena)
@@ -72,53 +72,48 @@ cat ~/.ssh/id_ed25519.pub | ssh -p 2222 backuser@IP "mkdir -p ~/.ssh && cat >> ~
 sudo systemctl restart ssh
 sudo systemctl status ssh
 ```
-vsftpd Zerbitzuaren Instalazioa
-bash
-Copiar código
+
+# FTP ZERNIBITZUAREN KONFIGURAZIOA
+## Zerbitzuaren Instalazioa
+```bash
+
 sudo apt update
 sudo apt install vsftpd -y
 systemctl status vsftpd
-vsftpd Konfigurazio Fitxategia
-bash
-Copiar código
+```
+## Konfigurazio Fitxategia
+```bash
 sudo nano /etc/vsftpd.conf
-vsftpd Konfigurazioa Pauso-pauso
-Oinarrizko ezarpenak
-text
-Copiar código
+```
+## Konfigurazioa
+```bash
+# Oinarrizko ezarpenak
+
 listen=YES
 listen_ipv6=NO
 write_enable=YES
-Konexio anonimoak
-text
-Copiar código
+
+# Konexio anonimoak
 anonymous_enable=YES
 anon_root=/srv/ftp/public
 anon_upload_enable=YES
 anon_mkdir_write_enable=YES
 anon_other_write_enable=NO
-Segurtasun ezarpenak
-text
-Copiar código
+
+# Segurtasun ezarpenak
+
 chroot_local_user=YES
 user_sub_token=frontuser
 local_root=/srv/repos/equipamientos/ftp_frontend
 allow_writeable_chroot=YES
-Erabiltzaile zerrenda
-text
-Copiar código
+
+# Erabiltzaile zerrenda
 userlist_enable=YES
 userlist_deny=YES
 userlist_file=/etc/vsftpd.user_list
-FTPS konfigurazioa (ziurtagiri autofirmatua)
-bash
-Copiar código
-sudo openssl req -x509 -nodes -days 365 \
--newkey rsa:2048 \
--keyout /etc/ssl/private/vsftpd.key \
--out /etc/ssl/certs/vsftpd.crt
-text
-Copiar código
+
+## FTPS konfigurazioa (ziurtagiri autofirmatua)
+```bash
 ssl_enable=YES
 allow_anon_ssl=NO
 rsa_cert_file=/etc/ssl/certs/vsftpd.crt
@@ -128,11 +123,22 @@ force_local_data_ssl=YES
 force_local_logins_ssl=YES
 force_anon_data_ssl=NO
 force_anon_logins_ssl=NO
-vsftpd Zerbitzua Berrabiaraztea
-bash
-Copiar código
+```
+
+## Zerbitzua Berrabiaraztea
+```bash
 sudo systemctl restart vsftpd
-Apache Web Zerbitzaria
+```
+## Ziurtagiri Autosinatua 
+```bash
+sudo openssl req -x509 -nodes -days 365 \
+-newkey rsa:2048 \
+-keyout /etc/ssl/private/vsftpd.key \
+-out /etc/ssl/certs/vsftpd.crt
+```
+
+# Apache Web Zerbitzaria
+
 Instalazioa
 bash
 Copiar código
