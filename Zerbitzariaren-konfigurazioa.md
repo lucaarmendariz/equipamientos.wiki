@@ -216,7 +216,7 @@ nano /etc/apache2/sites-available/frontend.conf
     <Directory /srv/repos/equipamientos/backend>
         Options Indexes FollowSymLinks
         AllowOverride None
-        Require ip 192.168.201.0/22
+        Require ip 192.168.201.56/22
     </Directory>
     ErrorLog ${APACHE_LOG_DIR}/zerbitzari2-error.log
     CustomLog ${APACHE_LOG_DIR}/zerbitzari2-access.log combined
